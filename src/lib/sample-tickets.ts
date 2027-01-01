@@ -1,0 +1,23 @@
+/** 20 example tickets, so a new visitor can see the tree at once. */
+export const sampleTickets: { ticketId: number; issues: string[] }[] = [
+  { ticketId: 1, issues: ["account access issue", "password reset"] },
+  { ticketId: 2, issues: ["billing issue", "double charge"] },
+  { ticketId: 3, issues: ["email issue", "SMTP block"] },
+  { ticketId: 4, issues: ["billing info update", "billing address change"] },
+  { ticketId: 5, issues: ["account access issue", "account hacked"] },
+  { ticketId: 6, issues: ["billing issue", "credit limit issue"] },
+  { ticketId: 7, issues: ["account access issue", "login error"] },
+  { ticketId: 8, issues: ["account access issue", "password reset"] },
+  { ticketId: 9, issues: ["email issue", "email bounce"] },
+  { ticketId: 10, issues: ["billing issue", "double charge"] },
+  { ticketId: 11, issues: ["billing issue", "credit limit issue"] },
+  { ticketId: 12, issues: ["invoice issue", "invoice not received"] },
+  { ticketId: 13, issues: ["billing issue", "payment failed"] },
+  { ticketId: 14, issues: ["password reset"] },
+  { ticketId: 15, issues: ["email issue", "email bounce"] },
+  { ticketId: 16, issues: ["account access issue", "login error"] },
+  { ticketId: 17, issues: ["account hacked"] },
+  { ticketId: 18, issues: ["billing info update", "billing address change"] },
+  { ticketId: 19, issues: ["SMTP block"] },
+  { ticketId: 20, issues: ["invoice issue", "payment failed"] },
+];

@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// One issue phrase, such as "password reset". Topics form a forest.
+model Topic {
+  id         Int                          @id @default(autoincrement())
+  name       String
+  /// Lower-cased name, so "Login error" and "login error" are one topic.
+  key        String                       @unique
+  embedding  Unsupported("vector(384)")
+  /// Set only when similarity reached the threshold at insert time.
+  parentId   Int?
+  parent     Topic?                       @relation("Hierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children   Topic[]                      @relation("Hierarchy")
+  /// Closest topic that already existed, even if it was below the threshold.
+  nearestId  Int?
+  nearest    Topic?                       @relation("Nearest", fields: [nearestId], references: [id], onDelete: SetNull)
+  nearestOf  Topic[]                      @relation("Nearest")
+  similarity Float?
+  createdAt  DateTime                     @default(now())
+  tickets    TicketTopic[]
+
+  @@index([parentId])
+}
+
+model Ticket {
+  /// The support team's own ticket number.
+  id        Int           @id
+  createdAt DateTime      @default(now())
+  topics    TicketTopic[]
+}
+
+model TicketTopic {
+  ticketId Int
+  topicId  Int
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  topic    Topic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([ticketId, topicId])
+  @@index([topicId])
+}
